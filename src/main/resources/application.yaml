@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: gestao-loja
+  config:
+    import: "optional:file:.env[.properties]"
+  datasource:
+    url: "jdbc:sqlserver://localhost:1433;databaseName=gestao_loja;encrypt=true;trustServerCertificate=true"
+    username: sa
+    password: ${DB_SENHA}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
