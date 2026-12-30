@@ -24,5 +24,49 @@ public class VariacaoTest {
         assertEquals(0, variacao.getDisponivel());
     }
 
+    @Test
+    void reservarPassaDoDisponivelParaOReservado(){
+        Variacao variacao = new Variacao("Preto", Tamanho.M);
+        variacao.adicionar(5);
+
+        variacao.reservar(2);
+
+        assertEquals(3, variacao.getDisponivel());
+        assertEquals(2, variacao.getReservado());
+    }
+
+    @Test
+    void naoReservaMaisDoQueODisponivel(){
+        Variacao variacao = new Variacao("Preto", Tamanho.M);
+        variacao.adicionar(5);
+        assertThrows(IllegalStateException.class, () -> variacao.reservar(6));
+        assertEquals(5, variacao.getDisponivel());
+        assertEquals(0, variacao.getReservado());
+    }
+
+    
+    @Test
+    void naoDevolveMaisDoQueOReservado() {
+        Variacao variacao = new Variacao("Preto", Tamanho.M);
+        variacao.adicionar(5);
+        variacao.reservar(2);
+
+        assertThrows(IllegalStateException.class, () -> variacao.devolver(3));
+        assertEquals(3, variacao.getDisponivel());
+        assertEquals(2, variacao.getReservado());
+    }
+
+    @Test
+    void condicionalDevolveTresEVendeDuas() {
+        Variacao variacao = new Variacao("Preto", Tamanho.M);
+        variacao.adicionar(5);
+        variacao.reservar(5);
+
+        variacao.devolver(3);
+        variacao.venderReservado(2);
+
+        assertEquals(3, variacao.getDisponivel());
+        assertEquals(0, variacao.getReservado());
+    }
 
 }
